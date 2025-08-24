@@ -1,0 +1,25 @@
+<hello name="{{ name }}"></hello>
+
+<div *ngFor="let item of data">
+  <ngContainer
+    [ngTemplateOutlet]="reusableComp"
+    [ngTemplateOutletContext]="{ data: item }"
+  >
+  </ngContainer>
+</div>
+
+<ng-template #reusableComp let-data="data">
+  <div>
+    <strong>{{ data.userName }}</strong>
+  </div>
+  <div class="rounded-cr">{{ data.comments }}</div>
+  <div *ngIf="data.reply" class="m-2">
+    <div *ngFor="let ele of data.reply">
+      <ngContainer
+        [ngTemplateOutlet]="reusableComp"
+        [ngTemplateOutletContext]="{ data: ele }"
+      >
+      </ngContainer>
+    </div>
+  </div>
+</ng-template>

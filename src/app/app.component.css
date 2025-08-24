@@ -1,0 +1,19 @@
+p {
+  font-family: Lato;
+}
+
+.m-2 {
+  margin-left: 20px;
+}
+
+.rounded-cr {
+  border-radius: 5px;
+  height: 20px;
+  border: 1px solid grey;
+  width: 300px;
+  padding: 10px;
+}
+
+.bold {
+  font-weight: 500;
+}
